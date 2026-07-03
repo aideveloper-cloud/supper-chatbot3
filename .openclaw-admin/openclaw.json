@@ -1,0 +1,101 @@
+{
+  "gateway": {
+    "mode": "local",
+    "controlUi": {
+      "allowedOrigins": [
+        "http://localhost:18791",
+        "http://127.0.0.1:18791",
+        "https://macclaw.kgarden.co.th"
+      ]
+    },
+    "http": {
+      "endpoints": {
+        "chatCompletions": {
+          "enabled": true
+        },
+        "responses": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "thinkingDefault": "medium",
+      "model": {
+        "primary": "openai/gpt-5.5"
+      },
+      "models": {
+        "anthropic/claude-sonnet-4-6": {
+          "agentRuntime": {
+            "id": "claude-cli"
+          }
+        },
+        "anthropic/claude-opus-4-8": {
+          "agentRuntime": {
+            "id": "claude-cli"
+          }
+        },
+        "openai/gpt-5.5": {}
+      }
+    },
+    "list": [
+      {
+        "id": "admin",
+        "name": "Admin Claude Opus",
+        "workspace": "/home/node/my-app",
+        "model": {
+          "primary": "anthropic/claude-opus-4-8"
+        },
+        "models": {
+          "anthropic/claude-opus-4-8": {
+            "agentRuntime": {
+              "id": "claude-cli"
+            }
+          }
+        }
+      },
+      {
+        "id": "admin-openai",
+        "name": "Admin ChatGPT Main",
+        "default": true,
+        "workspace": "/home/node/my-app",
+        "model": {
+          "primary": "openai/gpt-5.5"
+        },
+        "models": {
+          "openai/gpt-5.5": {}
+        }
+      }
+    ]
+  },
+  "tools": {
+    "profile": "coding",
+    "deny": [
+      "group:messaging",
+      "message"
+    ],
+    "exec": {
+      "host": "gateway",
+      "mode": "full",
+      "timeoutSec": 1800
+    }
+  },
+  "plugins": {
+    "entries": {
+      "anthropic": {
+        "enabled": true
+      },
+      "codex": {
+        "enabled": true,
+        "config": {
+          "appServer": {
+            "requestTimeoutMs": 180000,
+            "turnCompletionIdleTimeoutMs": 180000,
+            "postToolRawAssistantCompletionIdleTimeoutMs": 300000
+          }
+        }
+      }
+    }
+  }
+}

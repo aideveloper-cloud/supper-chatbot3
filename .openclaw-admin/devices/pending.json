@@ -1,0 +1,21 @@
+{
+  "3dc9964b-bd85-4186-904d-ea3334774f9a": {
+    "requestId": "3dc9964b-bd85-4186-904d-ea3334774f9a",
+    "deviceId": "7d22c36872bb0968f5a999dfde34841e1454598c75699d4d59c91b229e85a341",
+    "publicKey": "TCZ1XOHJ_H4ScU8lHBd2pJEQf4w7-YVzEZkudkdSbug",
+    "platform": "linux",
+    "clientId": "cli",
+    "clientMode": "cli",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.pairing",
+      "operator.admin"
+    ],
+    "silent": false,
+    "isRepair": true,
+    "ts": 1782271764829
+  }
+}

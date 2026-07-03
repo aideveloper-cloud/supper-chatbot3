@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>K-Span Roof Systems</title>
+    <style>
+      :root {
+        --ks-ink: #151a1d;
+        --ks-green: #24352f;
+        --ks-muted: #56615c;
+        --ks-line: rgba(0, 0, 0, 0.12);
+        --ks-soft: #f8faf7;
+        --ks-band: #eef1ec;
+        --ks-gold: #d7a441;
+        --ks-gold-dark: #a87518;
+        --ks-white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--ks-ink);
+        background: var(--ks-soft);
+      }
+
+      .ks-site a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .ks-container {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .ks-topbar {
+        background: var(--ks-green);
+        color: var(--ks-white);
+        padding: 9px 16px;
+        text-align: center;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .ks-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--ks-line);
+        backdrop-filter: blur(12px);
+      }
+
+      .ks-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        min-height: 78px;
+      }
+
+      .ks-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .ks-mark {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        border-radius: 6px;
+        background: var(--ks-gold);
+        color: #17130b;
+        font-weight: 900;
+      }
+
+      .ks-brand strong {
+        display: block;
+        color: var(--ks-ink);
+        font-size: 18px;
+        line-height: 1;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .ks-brand span {
+        display: block;
+        margin-top: 4px;
+        color: #65706b;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .ks-menu {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        color: #38413d;
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .ks-menu a:hover {
+        color: var(--ks-gold-dark);
+      }
+
+      .ks-header-cta {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .ks-phone {
+        color: var(--ks-green);
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .ks-button {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        padding: 0 20px;
+        background: var(--ks-gold);
+        color: #17130b;
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .ks-button:hover {
+        background: #c7932b;
+      }
+
+      .ks-button-dark {
+        background: var(--ks-green);
+        color: var(--ks-white);
+      }
+
+      .ks-button-dark:hover {
+        background: #18241f;
+      }
+
+      .ks-button-outline {
+        border-color: rgba(255, 255, 255, 0.55);
+        background: transparent;
+        color: var(--ks-white);
+      }
+
+      .ks-button-outline:hover {
+        background: var(--ks-white);
+        color: var(--ks-green);
+      }
+
+      .ks-hero {
+        min-height: calc(100svh - 150px);
+        background-image:
+          linear-gradient(90deg, rgba(16, 22, 20, 0.88) 0%, rgba(16, 22, 20, 0.72) 38%, rgba(16, 22, 20, 0.18) 72%),
+          url("/kspan/hero-roof-system.png");
+        background-position: center;
+        background-size: cover;
+        color: var(--ks-white);
+      }
+
+      .ks-hero-inner {
+        display: flex;
+        min-height: calc(100svh - 150px);
+        align-items: center;
+        padding: 64px 0;
+      }
+
+      .ks-hero-copy {
+        max-width: 660px;
+      }
+
+      .ks-eyebrow {
+        margin: 0 0 18px;
+        color: var(--ks-gold);
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+
+      .ks-hero h1 {
+        margin: 0;
+        font-size: clamp(42px, 7vw, 86px);
+        font-weight: 900;
+        line-height: 0.96;
+        text-transform: uppercase;
+      }
+
+      .ks-hero p {
+        max-width: 600px;
+        margin: 24px 0 0;
+        color: rgba(255, 255, 255, 0.88);
+        font-size: 19px;
+        font-weight: 700;
+        line-height: 1.65;
+      }
+
+      .ks-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      .ks-section {
+        padding: 66px 0;
+      }
+
+      .ks-white {
+        background: var(--ks-white);
+      }
+
+      .ks-band {
+        background: var(--ks-band);
+      }
+
+      .ks-green-section {
+        background: var(--ks-green);
+        color: var(--ks-white);
+      }
+
+      .ks-section-title {
+        max-width: 760px;
+      }
+
+      .ks-section-title h2 {
+        margin: 10px 0 0;
+        color: var(--ks-green);
+        font-size: clamp(30px, 4vw, 46px);
+        font-weight: 900;
+        line-height: 1.08;
+        text-transform: uppercase;
+      }
+
+      .ks-green-section .ks-section-title h2 {
+        color: var(--ks-white);
+      }
+
+      .ks-section-title p,
+      .ks-copy {
+        color: var(--ks-muted);
+        font-size: 16px;
+        line-height: 1.75;
+      }
+
+      .ks-green-section .ks-copy {
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .ks-quote-grid,
+      .ks-process-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 42px;
+        align-items: start;
+      }
+
+      .ks-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        border: 1px solid var(--ks-line);
+        border-radius: 6px;
+        padding: 22px;
+        background: var(--ks-soft);
+        box-shadow: 0 16px 35px rgba(21, 26, 29, 0.08);
+      }
+
+      .ks-field {
+        display: grid;
+        gap: 8px;
+        color: #38413d;
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .ks-field-wide {
+        grid-column: 1 / -1;
+      }
+
+      .ks-field input,
+      .ks-field select {
+        width: 100%;
+        height: 48px;
+        border: 1px solid rgba(0, 0, 0, 0.16);
+        border-radius: 6px;
+        padding: 0 14px;
+        background: var(--ks-white);
+        color: var(--ks-ink);
+        font-size: 16px;
+      }
+
+      .ks-field input:focus,
+      .ks-field select:focus {
+        border-color: var(--ks-gold);
+        outline: none;
+      }
+
+      .ks-form .ks-button {
+        width: 100%;
+        min-height: 54px;
+        grid-column: 1 / -1;
+      }
+
+      .ks-card-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 34px;
+      }
+
+      .ks-card {
+        border: 1px solid var(--ks-line);
+        border-radius: 6px;
+        padding: 24px;
+        background: var(--ks-white);
+        box-shadow: 0 12px 26px rgba(21, 26, 29, 0.06);
+      }
+
+      .ks-card-line {
+        width: 64px;
+        height: 6px;
+        margin-bottom: 20px;
+        background: var(--ks-gold);
+      }
+
+      .ks-card h3 {
+        margin: 0;
+        color: var(--ks-green);
+        font-size: 18px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .ks-card p {
+        margin: 12px 0 0;
+        color: var(--ks-muted);
+        font-size: 14px;
+        line-height: 1.65;
+      }
+
+      .ks-uses-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        align-items: end;
+      }
+
+      .ks-use-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 32px;
+      }
+
+      .ks-use {
+        min-height: 112px;
+        border: 1px solid var(--ks-line);
+        border-radius: 6px;
+        padding: 20px;
+        background: var(--ks-soft);
+        color: var(--ks-green);
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .ks-use::after {
+        display: block;
+        width: 40px;
+        height: 4px;
+        margin-top: 22px;
+        background: var(--ks-gold);
+        content: "";
+        transition: width 0.2s ease;
+      }
+
+      .ks-use:hover {
+        border-color: var(--ks-gold);
+        background: #fff8e8;
+      }
+
+      .ks-use:hover::after {
+        width: 64px;
+      }
+
+      .ks-services {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 34px;
+      }
+
+      .ks-service {
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 6px;
+        padding: 26px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .ks-service h3 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .ks-service ul {
+        display: grid;
+        gap: 12px;
+        margin: 20px 0 0;
+        padding: 0;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 14px;
+        font-weight: 700;
+        list-style: none;
+      }
+
+      .ks-service li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .ks-dot {
+        width: 8px;
+        height: 8px;
+        flex: 0 0 8px;
+        border-radius: 999px;
+        background: var(--ks-gold);
+      }
+
+      .ks-steps {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .ks-step {
+        border: 1px solid var(--ks-line);
+        border-radius: 6px;
+        padding: 24px;
+        background: var(--ks-white);
+      }
+
+      .ks-step span {
+        color: var(--ks-gold-dark);
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .ks-step strong {
+        display: block;
+        margin-top: 12px;
+        color: var(--ks-green);
+        font-size: 22px;
+        line-height: 1.25;
+      }
+
+      .ks-bottom-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .ks-quote-card {
+        border: 1px solid var(--ks-line);
+        border-radius: 6px;
+        padding: 30px;
+        background: var(--ks-soft);
+      }
+
+      .ks-quote-card blockquote {
+        margin: 16px 0 0;
+        color: var(--ks-green);
+        font-size: 26px;
+        font-weight: 900;
+        line-height: 1.4;
+      }
+
+      .ks-quote-card cite {
+        display: block;
+        margin-top: 20px;
+        color: var(--ks-muted);
+        font-size: 13px;
+        font-style: normal;
+        font-weight: 900;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .ks-cta-card {
+        border-radius: 6px;
+        padding: 30px;
+        background: var(--ks-gold);
+        color: #17130b;
+      }
+
+      .ks-cta-card h2 {
+        margin: 16px 0 0;
+        font-size: clamp(28px, 4vw, 42px);
+        font-weight: 900;
+        line-height: 1.08;
+        text-transform: uppercase;
+      }
+
+      .ks-cta-card .ks-button {
+        background: #17130b;
+        color: var(--ks-white);
+      }
+
+      .ks-cta-card .ks-button-outline-dark {
+        border-color: #17130b;
+        background: transparent;
+        color: #17130b;
+      }
+
+      .ks-footer {
+        background: var(--ks-ink);
+        color: var(--ks-white);
+        padding: 42px 0;
+      }
+
+      .ks-footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .ks-footer strong {
+        display: block;
+        font-size: 18px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .ks-footer p {
+        margin: 10px 0 0;
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 14px;
+      }
+
+      .ks-footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      @media (max-width: 960px) {
+        .ks-menu,
+        .ks-phone {
+          display: none;
+        }
+
+        .ks-quote-grid,
+        .ks-process-grid,
+        .ks-bottom-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .ks-card-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .ks-use-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .ks-services {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .ks-container {
+          width: min(100% - 24px, 1180px);
+        }
+
+        .ks-nav {
+          min-height: 70px;
+        }
+
+        .ks-brand strong {
+          font-size: 15px;
+        }
+
+        .ks-brand span {
+          font-size: 10px;
+        }
+
+        .ks-mark {
+          width: 40px;
+          height: 40px;
+        }
+
+        .ks-header-cta .ks-button {
+          min-height: 42px;
+          padding: 0 12px;
+          font-size: 11px;
+        }
+
+        .ks-hero {
+          background-position: 62% center;
+          min-height: calc(100svh - 230px);
+        }
+
+        .ks-hero-inner {
+          align-items: end;
+          min-height: calc(100svh - 230px);
+          padding: 48px 0;
+        }
+
+        .ks-hero p {
+          font-size: 16px;
+        }
+
+        .ks-actions,
+        .ks-uses-head,
+        .ks-footer-inner {
+          display: grid;
+        }
+
+        .ks-actions .ks-button {
+          width: 100%;
+        }
+
+        .ks-form,
+        .ks-card-grid,
+        .ks-use-grid,
+        .ks-steps {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ks-site">
+      <header class="ks-header">
+        <div class="ks-topbar">K-span roof supply, installation, and service</div>
+        <div class="ks-container ks-nav">
+          <a href="#" class="ks-brand" aria-label="K-Span Roof Systems home">
+            <span class="ks-mark">KS</span>
+            <span>
+              <strong>K-Span Roof</strong>
+              <span>Systems & Service</span>
+            </span>
+          </a>
+          <nav class="ks-menu" aria-label="Main navigation">
+            <a href="#uses">Uses</a>
+            <a href="#services">Services</a>
+            <a href="#process">Process</a>
+            <a href="#quote">Quote</a>
+          </nav>
+          <div class="ks-header-cta">
+            <a class="ks-phone" href="tel:+66000000000">Call +66 00 000 0000</a>
+            <a class="ks-button" href="#quote">Get a Quote</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="ks-hero">
+        <div class="ks-container ks-hero-inner">
+          <div class="ks-hero-copy">
+            <p class="ks-eyebrow">Metal clear-span roofing</p>
+            <h1>K-Span Roof Systems</h1>
+            <p>
+              Sell, install, and service durable arched metal roofs for factories,
+              warehouses, farms, workshops, and storage buildings.
+            </p>
+            <div class="ks-actions">
+              <a class="ks-button" href="#quote">Price a Roof</a>
+              <a class="ks-button ks-button-outline" href="#services">View Services</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="quote" class="ks-section ks-white">
+        <div class="ks-container ks-quote-grid">
+          <div class="ks-section-title">
+            <p class="ks-eyebrow">Start your project</p>
+            <h2>Get a roof estimate from real project details.</h2>
+            <p>
+              Send us the span, length, site location, and whether you need supply only,
+              installation, service, or a full roof package.
+            </p>
+          </div>
+          <form class="ks-form">
+            <label class="ks-field">
+              Width / span
+              <input name="width" placeholder="Example: 24 m" />
+            </label>
+            <label class="ks-field">
+              Length
+              <input name="length" placeholder="Example: 60 m" />
+            </label>
+            <label class="ks-field">
+              Location
+              <input name="location" placeholder="Province / city" />
+            </label>
+            <label class="ks-field">
+              Project type
+              <select name="project-type">
+                <option>New roof supply</option>
+                <option>Installation</option>
+                <option>Repair or maintenance</option>
+                <option>Full package</option>
+              </select>
+            </label>
+            <label class="ks-field ks-field-wide">
+              Name and phone
+              <input name="contact" placeholder="Your name and phone number" />
+            </label>
+            <button class="ks-button ks-button-dark" type="button">Request Estimate</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="ks-section ks-band">
+        <div class="ks-container">
+          <div class="ks-section-title">
+            <p class="ks-eyebrow">Why K-span roofing</p>
+            <h2>Practical metal roofing for large covered spaces.</h2>
+          </div>
+          <div class="ks-card-grid">
+            <article class="ks-card">
+              <div class="ks-card-line"></div>
+              <h3>Clear-span coverage</h3>
+              <p>Wide usable space without interior columns, ideal for equipment, vehicles, stock, and production flow.</p>
+            </article>
+            <article class="ks-card">
+              <div class="ks-card-line"></div>
+              <h3>Fast site work</h3>
+              <p>Panels are formed and installed efficiently so your roof project can move from layout to coverage quickly.</p>
+            </article>
+            <article class="ks-card">
+              <div class="ks-card-line"></div>
+              <h3>Built for service</h3>
+              <p>We support inspection, leak repair, panel replacement, coating, and upgrades after installation.</p>
+            </article>
+            <article class="ks-card">
+              <div class="ks-card-line"></div>
+              <h3>Project-fit options</h3>
+              <p>Choose span, length, end walls, ventilation, skylight zones, access points, and drainage details.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="uses" class="ks-section ks-white">
+        <div class="ks-container">
+          <div class="ks-uses-head">
+            <div class="ks-section-title">
+              <p class="ks-eyebrow">Common uses</p>
+              <h2>Cover almost any operation.</h2>
+            </div>
+            <a class="ks-button ks-button-dark" href="#quote">Discuss your use</a>
+          </div>
+          <div class="ks-use-grid">
+            <a class="ks-use" href="#quote">Factories</a>
+            <a class="ks-use" href="#quote">Warehouses</a>
+            <a class="ks-use" href="#quote">Workshops</a>
+            <a class="ks-use" href="#quote">Farms</a>
+            <a class="ks-use" href="#quote">Logistics yards</a>
+            <a class="ks-use" href="#quote">Machine shelters</a>
+            <a class="ks-use" href="#quote">Storage sheds</a>
+            <a class="ks-use" href="#quote">Commercial roofs</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="ks-section ks-green-section">
+        <div class="ks-container">
+          <div class="ks-section-title">
+            <p class="ks-eyebrow">Services</p>
+            <h2>From first panel to long-term roof care.</h2>
+          </div>
+          <div class="ks-services">
+            <article class="ks-service">
+              <h3>Supply</h3>
+              <ul>
+                <li><span class="ks-dot"></span>K-span panels</li>
+                <li><span class="ks-dot"></span>Accessories</li>
+                <li><span class="ks-dot"></span>End wall details</li>
+                <li><span class="ks-dot"></span>Project measurement</li>
+              </ul>
+            </article>
+            <article class="ks-service">
+              <h3>Installation</h3>
+              <ul>
+                <li><span class="ks-dot"></span>Site layout</li>
+                <li><span class="ks-dot"></span>Panel forming</li>
+                <li><span class="ks-dot"></span>Roof assembly</li>
+                <li><span class="ks-dot"></span>Final inspection</li>
+              </ul>
+            </article>
+            <article class="ks-service">
+              <h3>Service</h3>
+              <ul>
+                <li><span class="ks-dot"></span>Leak checks</li>
+                <li><span class="ks-dot"></span>Panel repair</li>
+                <li><span class="ks-dot"></span>Roof coating</li>
+                <li><span class="ks-dot"></span>Maintenance plans</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="process" class="ks-section">
+        <div class="ks-container ks-process-grid">
+          <div class="ks-section-title">
+            <p class="ks-eyebrow">Simple process</p>
+            <h2>Plan, quote, build, support.</h2>
+            <p class="ks-copy">
+              We turn rough dimensions into a practical roof plan, then support the work
+              through delivery, installation, and maintenance.
+            </p>
+          </div>
+          <ol class="ks-steps">
+            <li class="ks-step"><span>Step 1</span><strong>Share roof size and location</strong></li>
+            <li class="ks-step"><span>Step 2</span><strong>Review span, drainage, and access</strong></li>
+            <li class="ks-step"><span>Step 3</span><strong>Receive a clear proposal</strong></li>
+            <li class="ks-step"><span>Step 4</span><strong>Schedule supply, install, or service</strong></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="ks-section ks-white">
+        <div class="ks-container ks-bottom-grid">
+          <article class="ks-quote-card">
+            <p class="ks-eyebrow">Client note</p>
+            <blockquote>
+              "The team helped us understand the span, drainage, and service access before
+              we ordered. The roof looks clean and the warehouse floor is fully usable."
+            </blockquote>
+            <cite>Warehouse owner</cite>
+          </article>
+          <article class="ks-cta-card">
+            <p class="ks-eyebrow">Ready for pricing?</p>
+            <h2>Send your roof size and site location today.</h2>
+            <div class="ks-actions">
+              <a class="ks-button" href="#quote">Price My Roof</a>
+              <a class="ks-button ks-button-outline-dark" href="mailto:sales@example.com">Email Drawings</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="ks-footer">
+        <div class="ks-container ks-footer-inner">
+          <div>
+            <strong>K-Span Roof Systems</strong>
+            <p>Supply, installation, repair, coating, and maintenance for metal roof projects.</p>
+          </div>
+          <div class="ks-footer-links">
+            <a href="tel:+66000000000">+66 00 000 0000</a>
+            <a href="mailto:sales@example.com">sales@example.com</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

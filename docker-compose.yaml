@@ -1,0 +1,117 @@
+services:
+  openclaw:
+    build:
+      context: .openclaw
+      dockerfile: Dockerfile
+    ports:
+      - "18790:18790"
+    environment:
+      # OpenClaw gateway ใช้ Claude CLI login เดิมจาก ./.openclaw-claude
+      OPENCLAW_GATEWAY_TOKEN: ${OPENCLAW_GATEWAY_TOKEN}
+      OPENCLAW_GATEWAY_PORT: "18790"
+      OPENCLAW_GATEWAY_BIND: lan
+      OPENCLAW_HOME: /home/node
+      OPENCLAW_STATE_DIR: /home/node/.openclaw
+      OPENCLAW_CONFIG_PATH: /home/node/.openclaw/openclaw.json
+      OPENCLAW_WORKSPACE_DIR: /home/node/.openclaw/workspace
+      # Legacy Claude CLI auth mount สำหรับ OpenClaw profile เท่านั้น
+      CLAUDE_CONFIG_DIR: /home/node/.claude
+      TZ: Asia/Bangkok
+    volumes:
+      - ./.openclaw:/home/node/.openclaw
+      # claude auth ของ container (เขียนได้/persist) — login ครั้งเดียวด้วย: docker compose exec openclaw claude
+      - ./.openclaw-claude:/home/node/.claude
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('net').connect(18790,'localhost').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+
+  openclaw-admin:
+    profiles:
+      - openclaw
+    build:
+      context: .openclaw-admin
+      dockerfile: Dockerfile
+    ports:
+      - "18791:18791"
+    group_add:
+      - "0"
+    environment:
+      OPENCLAW_GATEWAY_TOKEN: ${OPENCLAW_GATEWAY_TOKEN}
+      OPENCLAW_GATEWAY_PORT: "18791"
+      OPENCLAW_GATEWAY_BIND: lan
+      OPENCLAW_HOME: /home/node
+      OPENCLAW_STATE_DIR: /home/node/.openclaw
+      OPENCLAW_CONFIG_PATH: /home/node/.openclaw/openclaw.json
+      OPENCLAW_WORKSPACE_DIR: /home/node/.openclaw/workspace
+      CLAUDE_CONFIG_DIR: /home/node/.claude
+      DOCKER_HOST: unix:///var/run/docker.sock
+      TZ: Asia/Bangkok
+    volumes:
+      - ./.openclaw-admin:/home/node/.openclaw
+      - ./:/home/node/my-app
+      - ./:/Users/macaidev/Downloads/super-chatbot 3
+      - ./.openclaw-claude:/home/node/.claude
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('net').connect(18791,'localhost').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+
+  nextjs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3400:3400"
+    environment:
+      LINE_CHANNEL_ACCESS_TOKEN: ${LINE_CHANNEL_ACCESS_TOKEN}
+      LINE_CHANNEL_SECRET: ${LINE_CHANNEL_SECRET}
+      # AI provider หลักของ chatbot runtime
+      AI_PROVIDER: ${AI_PROVIDER:-openclaw}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      AI1_MODEL: ${AI1_MODEL:-gpt-5.5}
+      AI2_MODEL: ${AI2_MODEL:-gpt-5.5}
+      # ปิดการเรียบเรียงคำถามด้วย AI (ลด 1 call/คำถาม) — ใช้ข้อความ flow ตรง ๆ
+      NATURAL_PHRASING: ${NATURAL_PHRASING:-0}
+      APPROVAL_THRESHOLD: ${APPROVAL_THRESHOLD:-50000}
+      APP_BASE_URL: ${APP_BASE_URL}
+      ADMIN_SESSION_SECRET: ${ADMIN_SESSION_SECRET}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      # ใช้ OpenClaw gateway ผ่าน Claude CLI login เดิม
+      OPENCLAW_URL: http://openclaw:18790
+      OPENCLAW_TOKEN: ${OPENCLAW_GATEWAY_TOKEN}
+    volumes:
+      - ./data:/app/data
+      - ./rules:/app/rules
+    depends_on:
+      openclaw:
+        condition: service_healthy
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      - nextjs
+    restart: unless-stopped
+
+  cloudflared-openclaw:
+    profiles:
+      - openclaw
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_OPENCLAW_TUNNEL_TOKEN}
+    depends_on:
+      openclaw-admin:
+        condition: service_healthy
+    restart: unless-stopped

@@ -1,0 +1,281 @@
+{
+  "1a4dbb13a520c6430e73196c5ddc7fd985bd1c3837ff28e297ab2d5f32ab98b2": {
+    "deviceId": "1a4dbb13a520c6430e73196c5ddc7fd985bd1c3837ff28e297ab2d5f32ab98b2",
+    "publicKey": "EgL3j4E79yv6wmWZBCDogcqTQlPpAtTCgsp0YoRDJZo",
+    "platform": "MacIntel",
+    "clientId": "openclaw-control-ui",
+    "clientMode": "webchat",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.admin",
+      "operator.read",
+      "operator.write",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "approvedScopes": [
+      "operator.admin",
+      "operator.read",
+      "operator.write",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "remoteIp": "192.168.65.1",
+    "tokens": {
+      "operator": {
+        "token": "nkXFcT6_AvCKQOqZxSymMslsWQYdAhftQeyoJbX5nSk",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing",
+          "operator.read",
+          "operator.write"
+        ],
+        "issuer": {
+          "kind": "shared-gateway-auth",
+          "generation": "vVAQfC2VAkxpnl7YOSuIe5wtSJvUnGX5uiVS0_Zg7Dk"
+        },
+        "createdAtMs": 1782192734136,
+        "rotatedAtMs": 1782192734150,
+        "lastUsedAtMs": 1782264215764
+      }
+    },
+    "createdAtMs": 1782192734136,
+    "approvedAtMs": 1782192734136,
+    "lastSeenAtMs": 1782264215764,
+    "lastSeenReason": "device-token-auth"
+  },
+  "7d22c36872bb0968f5a999dfde34841e1454598c75699d4d59c91b229e85a341": {
+    "deviceId": "7d22c36872bb0968f5a999dfde34841e1454598c75699d4d59c91b229e85a341",
+    "publicKey": "TCZ1XOHJ_H4ScU8lHBd2pJEQf4w7-YVzEZkudkdSbug",
+    "platform": "linux",
+    "clientId": "cli",
+    "clientMode": "cli",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.write"
+    ],
+    "approvedScopes": [
+      "operator.write"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "JIktwmIW_zouYWgayBD6WZBMM_lfO22J6L3WCvYp8wY",
+        "role": "operator",
+        "scopes": [
+          "operator.read",
+          "operator.write"
+        ],
+        "createdAtMs": 1782264156131
+      }
+    },
+    "createdAtMs": 1782264156131,
+    "approvedAtMs": 1782264156131,
+    "lastSeenAtMs": 1782271127562,
+    "lastSeenReason": "connect"
+  },
+  "b650e6d1e2217a2a77121a53e7c0cc207a51645cbc7760bc3c5127a61c6663ba": {
+    "deviceId": "b650e6d1e2217a2a77121a53e7c0cc207a51645cbc7760bc3c5127a61c6663ba",
+    "publicKey": "u0ssjz5AHoDokCG8BB4zoEyZgzB9SgohIuSbs_yccNw",
+    "platform": "MacIntel",
+    "clientId": "openclaw-control-ui",
+    "clientMode": "webchat",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.admin",
+      "operator.read",
+      "operator.write",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "approvedScopes": [
+      "operator.admin",
+      "operator.read",
+      "operator.write",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "remoteIp": "192.168.65.1",
+    "tokens": {
+      "operator": {
+        "token": "QYkoxBRxDqlF_IeiJY4yLzzHZT77GlDiD1BAgFFtnsA",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing",
+          "operator.read",
+          "operator.write"
+        ],
+        "issuer": {
+          "kind": "shared-gateway-auth",
+          "generation": "vVAQfC2VAkxpnl7YOSuIe5wtSJvUnGX5uiVS0_Zg7Dk"
+        },
+        "createdAtMs": 1782265256303,
+        "rotatedAtMs": 1782265256317,
+        "lastUsedAtMs": 1782272300160
+      }
+    },
+    "createdAtMs": 1782265256302,
+    "approvedAtMs": 1782265256302,
+    "lastSeenAtMs": 1782272300160,
+    "lastSeenReason": "device-token-auth"
+  },
+  "f6cad5d322055f2e2d3e566b0356b02744ae9f9fa21370f97f147bf9c58b4a70": {
+    "deviceId": "f6cad5d322055f2e2d3e566b0356b02744ae9f9fa21370f97f147bf9c58b4a70",
+    "publicKey": "ikoT3DZ2WaXfY_Rg9uCvio57fYI8URrIHzmyfzHsxOw",
+    "platform": "MacIntel",
+    "clientId": "openclaw-control-ui",
+    "clientMode": "webchat",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.admin",
+      "operator.read",
+      "operator.write",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "approvedScopes": [
+      "operator.admin",
+      "operator.read",
+      "operator.write",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "CA1pre0jcTub2apuuErInkndUAHiCLFUyJaJ0inKKHM",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing",
+          "operator.read",
+          "operator.write"
+        ],
+        "issuer": {
+          "kind": "shared-gateway-auth",
+          "generation": "vVAQfC2VAkxpnl7YOSuIe5wtSJvUnGX5uiVS0_Zg7Dk"
+        },
+        "createdAtMs": 1782269540500,
+        "rotatedAtMs": 1782270299846,
+        "lastUsedAtMs": 1782272300484
+      }
+    },
+    "createdAtMs": 1782269540499,
+    "approvedAtMs": 1782269540499,
+    "lastSeenAtMs": 1782272300484,
+    "lastSeenReason": "device-token-auth"
+  },
+  "75792f6d54c666c36208d83cef35cab8438235753cab6fbe4a61fecb8d0de5c9": {
+    "deviceId": "75792f6d54c666c36208d83cef35cab8438235753cab6fbe4a61fecb8d0de5c9",
+    "publicKey": "Atbvg1uLNy4rg9WE66J1CE9_787MmkDaeyGOXmi9hdI",
+    "platform": "Win32",
+    "clientId": "openclaw-control-ui",
+    "clientMode": "webchat",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.admin",
+      "operator.read",
+      "operator.write",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "approvedScopes": [
+      "operator.admin",
+      "operator.read",
+      "operator.write",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "je8AEaohwrWsf_cf-3pLTpLDRKi5FZpbrNAkY1pwUZQ",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing",
+          "operator.read",
+          "operator.write"
+        ],
+        "issuer": {
+          "kind": "shared-gateway-auth",
+          "generation": "vVAQfC2VAkxpnl7YOSuIe5wtSJvUnGX5uiVS0_Zg7Dk"
+        },
+        "createdAtMs": 1782270850059,
+        "rotatedAtMs": 1782270867915,
+        "lastUsedAtMs": 1782283971768
+      }
+    },
+    "createdAtMs": 1782270850059,
+    "approvedAtMs": 1782270850059,
+    "lastSeenAtMs": 1782283971768,
+    "lastSeenReason": "device-token-auth"
+  },
+  "c531f4fc136eeb2c783b839d0f0806c858cf2bfa1216d975e339faf7895414a4": {
+    "deviceId": "c531f4fc136eeb2c783b839d0f0806c858cf2bfa1216d975e339faf7895414a4",
+    "publicKey": "MrKe9IlnNscj-B0eITiabcUC60FcrkU3IThVyWbSJ44",
+    "platform": "MacIntel",
+    "clientId": "openclaw-control-ui",
+    "clientMode": "webchat",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.admin",
+      "operator.read",
+      "operator.write",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "approvedScopes": [
+      "operator.admin",
+      "operator.read",
+      "operator.write",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "Qw5lSN3oQmhqQJhW5onIcL0L-AQyJ7utJhHI8GJOUHE",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing",
+          "operator.read",
+          "operator.write"
+        ],
+        "issuer": {
+          "kind": "shared-gateway-auth",
+          "generation": "vVAQfC2VAkxpnl7YOSuIe5wtSJvUnGX5uiVS0_Zg7Dk"
+        },
+        "createdAtMs": 1782271764838,
+        "rotatedAtMs": 1782271807874,
+        "lastUsedAtMs": 1782283971637
+      }
+    },
+    "createdAtMs": 1782271764838,
+    "approvedAtMs": 1782271764838,
+    "lastSeenAtMs": 1782283971637,
+    "lastSeenReason": "device-token-auth"
+  }
+}

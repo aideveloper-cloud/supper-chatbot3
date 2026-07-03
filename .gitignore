@@ -1,0 +1,16 @@
+node_modules
+.next
+data/*.db
+data/*.db-*
+.env
+.env.local
+*.log
+# claude auth ของ openclaw container (มี credentials — ห้าม commit)
+.openclaw-claude
+# OpenClaw runtime state (เก็บเฉพาะ config + persona)
+.openclaw/state
+.openclaw/agents
+.openclaw/identity
+.openclaw/devices
+.openclaw/logs
+.openclaw/workspace-attestations

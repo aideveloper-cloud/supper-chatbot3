@@ -1,0 +1,16 @@
+{
+  "_note": "ใส่ URL รูปสินค้าจริง (ต้องเป็น https สาธารณะ) แทนรูปตัวอย่าง · key = รหัสหมวด (steelmesh/net/gate/...) · general = รูปรวมตอนยังไม่เลือกหมวด",
+  "general": [
+    "https://placehold.co/600x400/2e7d32/ffffff?text=K+Garden+Fence"
+  ],
+  "steelmesh": [
+    "https://placehold.co/600x400/37474f/ffffff?text=Steel+Mesh+Fence",
+    "https://placehold.co/600x400/546e7a/ffffff?text=Motorway+Fence"
+  ],
+  "net": [
+    "https://placehold.co/600x400/00695c/ffffff?text=Chain+Link+Net"
+  ],
+  "gate": [
+    "https://placehold.co/600x400/4e342e/ffffff?text=Gate"
+  ]
+}

@@ -1,0 +1,208 @@
+[
+  {
+    "key": "steelmesh",
+    "label": "รั้วตะแกรงเหล็ก",
+    "keywords": [
+      "รั้วตะแกรงเหล็ก",
+      "รั้วเหล็ก",
+      "รั้วมอเตอร์เวย์",
+      "รั้วไวร์เมช",
+      "ไวร์เมช",
+      "V Shape",
+      "v shape",
+      "วีเชฟ"
+    ],
+    "productCodes": [
+      "WM-200"
+    ],
+    "qualifyFlow": [
+      {
+        "id": "height",
+        "field": "height",
+        "question": "ขอทราบความสูงรั้วที่ต้องการประมาณกี่เมตรครับ",
+        "options": [],
+        "required": true
+      },
+      {
+        "id": "quantity",
+        "field": "quantity",
+        "question": "แนวรั้วยาวรวมประมาณกี่เมตรครับ ผมจะคำนวณจำนวนแผงและเสาให้ครับ",
+        "options": [],
+        "required": true
+      },
+      {
+        "id": "wire",
+        "field": "wire",
+        "question": "ต้องการลวด 4 มิลแบบประหยัด หรือ 6 มิลแบบแข็งแรงครับ",
+        "options": [
+          "4 มิล",
+          "6 มิล",
+          "ยังไม่แน่ใจ"
+        ],
+        "required": true
+      },
+      {
+        "id": "model",
+        "field": "model",
+        "question": "มีรุ่นที่สนใจเป็นพิเศษไหมครับ",
+        "options": [
+          "V Shape",
+          "Arrow/Triangle/Diamond",
+          "Security Fence"
+        ],
+        "required": false
+      },
+      {
+        "id": "install",
+        "field": "install",
+        "question": "ต้องการเฉพาะสินค้า หรือให้รวมงานติดตั้งด้วยครับ",
+        "options": [
+          "รวมติดตั้ง",
+          "เฉพาะสินค้า"
+        ],
+        "required": false
+      }
+    ]
+  },
+  {
+    "key": "net",
+    "label": "ตาข่าย",
+    "keywords": [
+      "รั้วตาข่าย",
+      "ลวดตาข่าย",
+      "ตาข่าย",
+      "chain link",
+      "chainlink",
+      "รั้วถัก",
+      "ตาข่ายถัก",
+      "รั้วข้าวหลามตัด",
+      "รั้วสนามเทนนิส"
+    ],
+    "productCodes": [
+      "CL-200",
+      "CL-150"
+    ],
+    "qualifyFlow": [
+      {
+        "id": "type",
+        "field": "type",
+        "question": "คุณลูกค้า สนใจเป็นสินค้ารั้วตาข่าย รุ่นไหนดีคะ😍\nทางร้าน มีหลากหลายรุ่น ให้เลือกค่ะ\n- ตาข่ายถี่ล่างห่างบน\n- ตาข่ายช่องเท่ากัน\n- ตาข่ายข้าวหลามตัด\n- ตาข่ายพลาสติกPP",
+        "options": [
+          "ตาข่ายถี่ล่างห่างบน",
+          "ตาข่ายช่องเท่ากัน",
+          "ตาข่ายข้าวหลามตัด",
+          "ตาข่ายพลาสติกPP"
+        ],
+        "required": true
+      },
+      {
+        "id": "height",
+        "field": "height",
+        "question": "ต้องการความสูงเท่าไรดีคะ ทางร้านมีตั้งแต่ความสูง 90- 200 ซม. ค่ะ",
+        "options": [],
+        "required": true
+      },
+      {
+        "id": "mesh",
+        "field": "mesh",
+        "question": "ต้องการช่องตาข่ายขนาดไหนคะ มี 4*6 นิ้ว, 4*4 นิ้ว, 2*4 นิ้ว ถ้าล้อมสัตว์เล็กแนะนำช่องถี่ ถ้าล้อมพื้นที่ทั่วไปใช้ช่องมาตรฐานได้ค่ะ",
+        "options": [
+          "4x6 นิ้ว",
+          "4x4 นิ้ว",
+          "2x4 นิ้ว"
+        ],
+        "required": true,
+        "showIf": {
+          "field": "type",
+          "equals": "ตาข่ายช่องเท่ากัน"
+        }
+      },
+      {
+        "id": "length",
+        "field": "length",
+        "question": "รับเป็นม้วน 30 เมตร หรือ 50 เมตรคะ",
+        "options": [
+          "30 เมตร",
+          "50 เมตร"
+        ],
+        "required": true
+      },
+      {
+        "id": "quantity",
+        "field": "quantity",
+        "question": "ต้องการรับกี่ม้วนคะ",
+        "options": [],
+        "required": true
+      },
+      {
+        "id": "delivery",
+        "field": "delivery",
+        "question": "สะดวกจัดส่งเก็บเงินปลายทาง หรือมารับเองที่ร้านคะ",
+        "options": [
+          "เก็บเงินปลายทาง",
+          "มารับเอง"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "key": "gate",
+    "label": "ประตู",
+    "keywords": [
+      "ประตู",
+      "ประตูรั้ว",
+      "บานประตู",
+      "ประตูเลื่อน"
+    ],
+    "productCodes": [],
+    "qualifyFlow": [
+      {
+        "id": "type",
+        "field": "type",
+        "question": "สนใจประตูแบบไหนครับ",
+        "options": [
+          "บานเปิด มาตรฐาน",
+          "บานเปิด Modern",
+          "บานเลื่อน มาตรฐาน",
+          "บานเลื่อน Modern"
+        ],
+        "required": true
+      },
+      {
+        "id": "width",
+        "field": "width",
+        "question": "ขอทราบความกว้างประมาณกี่เมตรครับ",
+        "options": [],
+        "required": true
+      },
+      {
+        "id": "height",
+        "field": "height",
+        "question": "และต้องการความสูงประมาณกี่เมตรครับ",
+        "options": [],
+        "required": true
+      }
+    ]
+  },
+  {
+    "key": "other",
+    "label": "อื่นๆ / ไม่แน่ใจ",
+    "keywords": [
+      "อื่น",
+      "ไม่แน่ใจ",
+      "other",
+      "สอบถาม"
+    ],
+    "productCodes": [],
+    "qualifyFlow": [
+      {
+        "id": "detail",
+        "field": "detail",
+        "question": "รบกวนแจ้งรายละเอียดที่ต้องการคร่าว ๆ ได้เลยครับ เดี๋ยวผมช่วยดูแนวทางให้ครับ",
+        "options": [],
+        "required": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,168 @@
+{
+  "gateway": {
+    "mode": "local",
+    "controlUi": {
+      "allowedOrigins": [
+        "http://localhost:18790",
+        "http://127.0.0.1:18790"
+      ]
+    },
+    "http": {
+      "endpoints": {
+        "chatCompletions": {
+          "enabled": true
+        },
+        "responses": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "thinkingDefault": "low",
+      "model": {
+        "primary": "codex/gpt-5.5"
+      },
+      "models": {
+        "codex/gpt-5.5": {}
+      }
+    },
+    "list": [
+      {
+        "id": "intake",
+        "name": "Intake Agent",
+        "default": true,
+        "workspace": "/home/node/.openclaw/workspace/intake",
+        "model": {
+          "primary": "codex/gpt-5.5"
+        },
+        "models": {
+          "codex/gpt-5.5": {}
+        },
+        "tools": {
+          "deny": [
+            "*"
+          ]
+        }
+      },
+      {
+        "id": "quote",
+        "name": "Quote Agent",
+        "workspace": "/home/node/.openclaw/workspace/quote",
+        "model": {
+          "primary": "codex/gpt-5.5"
+        },
+        "models": {
+          "codex/gpt-5.5": {}
+        },
+        "tools": {
+          "deny": [
+            "*"
+          ]
+        }
+      },
+      {
+        "id": "qc",
+        "name": "QC Agent",
+        "workspace": "/home/node/.openclaw/workspace/qc",
+        "model": {
+          "primary": "codex/gpt-5.5"
+        },
+        "models": {
+          "codex/gpt-5.5": {}
+        },
+        "tools": {
+          "deny": [
+            "*"
+          ]
+        }
+      },
+      {
+        "id": "router",
+        "name": "Router Agent",
+        "workspace": "/home/node/.openclaw/workspace/router",
+        "model": {
+          "primary": "codex/gpt-5.5"
+        },
+        "models": {
+          "codex/gpt-5.5": {}
+        },
+        "tools": {
+          "deny": [
+            "*"
+          ]
+        }
+      },
+      {
+        "id": "advisor",
+        "name": "Product Advisor Agent",
+        "workspace": "/home/node/.openclaw/workspace/advisor",
+        "model": {
+          "primary": "codex/gpt-5.5"
+        },
+        "models": {
+          "codex/gpt-5.5": {}
+        },
+        "tools": {
+          "deny": [
+            "*"
+          ]
+        }
+      },
+      {
+        "id": "qualifier",
+        "name": "Smart Qualifier Agent",
+        "workspace": "/home/node/.openclaw/workspace/qualifier",
+        "model": {
+          "primary": "codex/gpt-5.5"
+        },
+        "models": {
+          "codex/gpt-5.5": {}
+        },
+        "tools": {
+          "deny": [
+            "*"
+          ]
+        }
+      },
+      {
+        "id": "handoff",
+        "name": "Human Handoff Agent",
+        "workspace": "/home/node/.openclaw/workspace/handoff",
+        "model": {
+          "primary": "codex/gpt-5.5"
+        },
+        "models": {
+          "codex/gpt-5.5": {}
+        },
+        "tools": {
+          "deny": [
+            "*"
+          ]
+        }
+      }
+    ]
+  },
+  "plugins": {
+    "entries": {
+      "anthropic": {
+        "enabled": true
+      },
+      "codex": {
+        "enabled": true,
+        "config": {
+          "appServer": {
+            "requestTimeoutMs": 180000,
+            "turnCompletionIdleTimeoutMs": 180000,
+            "postToolRawAssistantCompletionIdleTimeoutMs": 300000
+          }
+        }
+      }
+    }
+  },
+  "meta": {
+    "lastTouchedVersion": "2026.6.10",
+    "lastTouchedAt": "2026-06-24T04:42:17.630Z"
+  }
+}

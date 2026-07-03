@@ -1,0 +1,90 @@
+{
+  "_note": "ข้อมูลตัวอย่างเพื่อให้ flow ทำงานได้ — เจ้าของต้องแก้เป็นราคา/ต้นทุน/BOM จริง ก่อนใช้งานจริง",
+  "currency": "THB",
+  "_vat_note": "ยังไม่คิด VAT — ตั้ง vatPct=0 · เปลี่ยนเป็น 7 เมื่อต้องการบวก VAT",
+  "vatPct": 0,
+  "_delivery_note": "การตัดสินใจวิธีรับสินค้า/ค่าบริการ ย้ายไปที่ rules/delivery-decision.md",
+  "_categories_note": "ค่าตั้งต้น (seed) — ของจริงที่แก้ผ่านหน้า /admin/categories จะเก็บใน data/categories.json",
+  "categories": [
+    { "key": "steelmesh", "label": "รั้วตะแกรงเหล็ก", "keywords": ["รั้วตะแกรงเหล็ก", "รั้วเหล็ก", "รั้วมอเตอร์เวย์", "รั้วไวร์เมช", "ไวร์เมช", "ตะแกรงเหล็ก", "มอเตอร์เวย์", "wire mesh"], "productCodes": ["WM-200"] },
+    { "key": "net", "label": "ตาข่าย", "keywords": ["รั้วตาข่าย", "ลวดตาข่าย", "ตาข่าย", "chain link", "chainlink", "รั้วถัก"], "productCodes": ["CL-200", "CL-150"] },
+    { "key": "gate", "label": "ประตู", "keywords": ["ประตู", "ประตูรั้ว", "บานประตู", "ประตูเลื่อน"], "productCodes": [] },
+    { "key": "other", "label": "อื่นๆ / ไม่แน่ใจ", "keywords": ["อื่น", "ไม่แน่ใจ", "other", "สอบถาม"], "productCodes": [] }
+  ],
+  "qualify": {
+    "requiredCommon": ["contact_or_name"],
+    "requiredForPriceable": ["quantity"],
+    "note": "หมวด other/peb ไม่บังคับ quantity (เป็นงานประเมิน)"
+  },
+  "products": [
+    {
+      "code": "CL-200",
+      "name": "รั้วตาข่ายถัก Chain Link สูง 2.0 ม. (ชุบกัลวาไนซ์)",
+      "aliases": ["chain link 2 เมตร", "รั้วถัก 2 ม", "ตาข่ายถัก สูง 2", "รั้ว chain link 200"],
+      "unit": "เมตร",
+      "status": "approved",
+      "standardPrice": 390,
+      "laborPerUnit": 80,
+      "marginPct": 25,
+      "bom": [
+        { "item": "ตาข่ายถัก galvanized 2.0 ม.", "qtyPerUnit": 1.0, "unit": "ตร.ม.", "cost": 120 },
+        { "item": "เสากลม 2 นิ้ว ยาว 2.4 ม.", "qtyPerUnit": 0.4, "unit": "ต้น", "cost": 185 },
+        { "item": "ลวดขึง + อุปกรณ์ยึด", "qtyPerUnit": 1.0, "unit": "ชุด/ม.", "cost": 35 }
+      ]
+    },
+    {
+      "code": "CL-150",
+      "name": "รั้วตาข่ายถัก Chain Link สูง 1.5 ม. (ชุบกัลวาไนซ์)",
+      "aliases": ["chain link 1.5 เมตร", "รั้วถัก 1.5", "ตาข่ายถัก สูง 1.5"],
+      "unit": "เมตร",
+      "status": "approved",
+      "standardPrice": 300,
+      "laborPerUnit": 70,
+      "marginPct": 25,
+      "bom": [
+        { "item": "ตาข่ายถัก galvanized 1.5 ม.", "qtyPerUnit": 0.75, "unit": "ตร.ม.", "cost": 120 },
+        { "item": "เสากลม 2 นิ้ว ยาว 1.9 ม.", "qtyPerUnit": 0.4, "unit": "ต้น", "cost": 150 },
+        { "item": "ลวดขึง + อุปกรณ์ยึด", "qtyPerUnit": 1.0, "unit": "ชุด/ม.", "cost": 30 }
+      ]
+    },
+    {
+      "code": "WM-200",
+      "name": "รั้วตาข่ายเชื่อม WinFence สูง 2.0 ม.",
+      "aliases": ["winfence", "รั้วตาข่ายเชื่อม", "welded mesh 2 เมตร", "รั้วสำเร็จรูป"],
+      "unit": "เมตร",
+      "status": "approved",
+      "standardPrice": 520,
+      "laborPerUnit": 60,
+      "marginPct": 28,
+      "bom": [
+        { "item": "แผงตาข่ายเชื่อมชุบซิงค์ 2.0 ม.", "qtyPerUnit": 0.5, "unit": "แผง", "cost": 420 },
+        { "item": "เสาเหลี่ยมพร้อมฝาครอบ", "qtyPerUnit": 0.5, "unit": "ต้น", "cost": 210 },
+        { "item": "ชุดน็อตยึดแผง", "qtyPerUnit": 1.0, "unit": "ชุด/ม.", "cost": 25 }
+      ]
+    },
+    {
+      "code": "ACC-COIL",
+      "name": "ตัวพันเกลียวลวด (อุปกรณ์ติดตั้ง)",
+      "aliases": ["ตัวพันเกลียว", "ตัวพัน", "coil tie"],
+      "unit": "ชิ้น",
+      "status": "approved",
+      "standardPrice": 95,
+      "laborPerUnit": 0,
+      "marginPct": 30,
+      "bom": [
+        { "item": "ตัวพันเกลียวลวดชุบซิงค์", "qtyPerUnit": 1.0, "unit": "ชิ้น", "cost": 62 }
+      ]
+    },
+    {
+      "code": "PEB-CUSTOM",
+      "name": "อาคารเหล็กสำเร็จรูป PEB (งานสั่งทำพิเศษ)",
+      "aliases": ["peb", "โกดัง", "อาคารเหล็ก", "โครงสร้างเหล็ก", "warehouse"],
+      "unit": "งาน",
+      "status": "review",
+      "reviewReason": "งานสั่งทำพิเศษ ต้องให้วิศวกร/ฝ่ายขายประเมินหน้างานก่อนเสนอราคา",
+      "laborPerUnit": 0,
+      "marginPct": 0,
+      "bom": []
+    }
+  ]
+}
